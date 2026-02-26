@@ -1,0 +1,156 @@
+.pageHeader {
+    padding: 12rem 0 6rem;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+}
+
+.headerContent {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.headerContent h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: var(--spacing-md);
+}
+
+.headerContent p {
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.section {
+    padding: 6rem 0;
+}
+
+.roomsGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.roomCard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+}
+
+.roomCard:hover {
+    border-color: rgba(212, 175, 55, 0.2);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    transform: translateY(-5px);
+}
+
+.roomCard:nth-child(even) {
+    grid-template-columns: 1fr 1fr;
+    direction: rtl;
+    /* simple trick to swap columns, reset text direction inside */
+}
+
+.roomCard:nth-child(even)>* {
+    direction: ltr;
+}
+
+.roomImage {
+    height: 100%;
+    min-height: 400px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.priceTag {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: var(--accent-gold);
+    color: var(--bg-primary);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-family: var(--font-heading);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Fix price tag position for alternating cards */
+.roomCard:nth-child(even) .priceTag {
+    right: auto;
+    left: 2rem;
+}
+
+.roomContent {
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.roomContent h2 {
+    font-size: 2rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.roomContent>p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    font-size: 1.125rem;
+}
+
+.featuresList {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.featuresList li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.checkIcon {
+    color: var(--accent-gold);
+}
+
+.cardActions {
+    margin-top: auto;
+}
+
+@media (max-width: 992px) {
+    .roomContent {
+        padding: 3rem 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .roomCard,
+    .roomCard:nth-child(even) {
+        grid-template-columns: 1fr;
+        direction: ltr;
+    }
+
+    .roomImage {
+        min-height: 300px;
+    }
+
+    .roomCard:nth-child(even) .priceTag {
+        right: 2rem;
+        left: auto;
+    }
+
+    .featuresList {
+        grid-template-columns: 1fr;
+    }
+}
